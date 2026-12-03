@@ -95,8 +95,25 @@ public class App {
      *    readLines("teams.csv").size()           returns 32
      */
     public static ArrayList<String> readLines(String fileName) {
+        ArrayList<String> file = new ArrayList<>();
+
+        try{
+            Scanner scanner = new Scanner(Paths.get(fileName));
+            scanner.nextLine();
+            while(scanner.hasNextLine()){
+                String line = scanner.nextLine();
+                if(!line.isEmpty()){
+                    file.add(line);
+                }
+            }
+
+
+        }catch(Exception e){
+            System.out.println("file reading problem.");
+        }
+
         // Your code here
-        return new ArrayList<>();
+        return file;
     }
 
     /*
@@ -117,7 +134,26 @@ public class App {
      */
     public static double winPercentage(ArrayList<String> games, String team) {
         // Your code here
-        return 0.0;
+        int wins = 0;
+        int totalGames = 0;
+
+        for(String game : games){
+            if(game.contains(team)){
+                totalGames++;
+                String[] parts = game.split(",");
+                String homeTeam = parts[4];
+                int homePoints = Integer.valueOf(parts[5]);
+                String awayTeam = parts[2];
+                int awayPoints = Integer.valueOf(parts[3]);
+
+                if(team.equals(homeTeam) && homePoints > awayPoints){
+                    wins++;
+                }else if(team.equals(awayTeam) && homePoints < awayPoints){
+                    wins++;
+                }
+            }
+        }
+        return 1.0*wins/totalGames;
     }
 
     /*
@@ -135,7 +171,28 @@ public class App {
      */
     public static int winsInSeasons(ArrayList<String> games, String team, int startYear, int endYear) {
         // Your code here
-        return 0;
+       // Your code here
+        int wins = 0;
+        
+
+        for(String game : games){
+            if(game.contains(team)){
+            
+                String[] parts = game.split(",");
+                String homeTeam = parts[4];
+                int homePoints = Integer.valueOf(parts[5]);
+                String awayTeam = parts[2];
+                int awayPoints = Integer.valueOf(parts[3]);
+                int season = Integer.valueOf(parts[0]);
+                if(season < startYear || season > endYear) continue;
+                if(team.equals(homeTeam) && homePoints > awayPoints){
+                    wins++;
+                }else if(team.equals(awayTeam) && homePoints < awayPoints){
+                    wins++;
+                }
+            }
+        }
+        return wins;
     }
 
     /*
